@@ -1,10 +1,30 @@
 {% extends "base.html" %}
-{% block title %}Hospitals Directory - EyeCare AI{% endblock %}
+{% block title %}Verified Eye Hospitals Directory — EyeCare AI{% endblock %}
+{% block meta_description %}Browse verified eye hospitals and ophthalmology centers by city and eye procedure across India. View treatments and transparent sample prices on EyeCare AI.{% endblock %}
+{% block og_title %}Verified Eye Hospitals Directory — EyeCare AI{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ url_for('main.index', _external=True) }}"},
+    {"@type": "ListItem", "position": 2, "name": "Hospitals", "item": "{{ url_for('main.hospitals', _external=True) }}"}
+  ]
+}
+</script>
+{% endblock %}
 {% block content %}
 <div class="container py-2">
+  <nav aria-label="breadcrumb" class="mb-2">
+    <ol class="breadcrumb small mb-0">
+      <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Hospitals</li>
+    </ol>
+  </nav>
   <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
     <div>
-      <h2 class="fw-bold mb-1"><i class="bi bi-hospital text-teal me-2"></i>Verified Eye Hospitals</h2>
+      <h1 class="h2 fw-bold mb-1"><i class="bi bi-hospital text-teal me-2"></i>Verified Eye Hospitals</h1>
       <p class="text-muted small mb-0">Browse admin-verified ophthalmology centers and eye specialty clinics</p>
     </div>
   </div>

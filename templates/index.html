@@ -1,5 +1,67 @@
 {% extends "base.html" %}
-{% block title %}EyeCare AI — Intelligent Diabetic Retinopathy Screening & Care Directory{% endblock %}
+{% block title %}EyeCare AI — Diabetic Retinopathy Screening &amp; Eye Care Directory{% endblock %}
+{% block meta_description %}Upload retinal fundus photos for automated 5-grade Diabetic Retinopathy AI screening with Grad-CAM heatmaps, compare eye hospital prices in INR, and book specialist consultations.{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "EyeCare AI",
+  "url": "{{ url_for('main.index', _external=True) }}",
+  "description": "Intelligent Diabetic Retinopathy screening aid with Grad-CAM heatmaps, eye hospital directory, and transparent procedure price comparison."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EyeCare AI",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "description": "AI-powered Diabetic Retinopathy screening aid using EfficientNet and Grad-CAM explainability, with hospital procedure price comparison and specialist appointment booking."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does EyeCare AI screen for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EyeCare AI screens retinal fundus photographs for Diabetic Retinopathy across five clinical severity grades (Grade 0 No DR to Grade 4 Proliferative DR) and generates a visual Grad-CAM heatmap highlighting affected retinal regions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is EyeCare AI a medical diagnosis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. EyeCare AI is an AI screening aid for early risk assessment, not a standalone medical diagnosis. Always consult a qualified ophthalmologist for clinical diagnosis and treatment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I upload a non-retinal photo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every upload goes through an automated OpenCV fundus validation check before the AI model runs. Non-retinal images are rejected so the model only analyzes genuine retinal fundus photographs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare eye surgery and treatment prices across hospitals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can compare sample INR price ranges for Cataract Surgery, LASIK, Retinal Laser Photocoagulation, Anti-VEGF injections, and Vitrectomy across verified eye hospitals and book appointments online."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 {% block content %}
 <div class="container">
   <!-- Hero Section with Deep Medical Gradient & Ambient Motion Graphics -->
@@ -157,6 +219,41 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frequently Asked Questions (Structured for Patients & AI Search) -->
+  <div class="card p-4 p-md-5 border-0 shadow-sm bg-white mt-4 mb-2">
+    <div class="mb-3">
+      <span class="badge badge-teal mb-2">FAQ</span>
+      <h2 class="h4 fw-bold text-dark mb-1">Frequently Asked Questions</h2>
+      <p class="text-muted small mb-0">Quick answers on Diabetic Retinopathy screening, Grad-CAM explainability, and hospital price comparison.</p>
+    </div>
+    <div class="row g-3 mt-1">
+      <div class="col-md-6">
+        <div class="p-3 bg-light rounded-3 h-100 border">
+          <h3 class="h6 fw-bold text-dark mb-1">What does EyeCare AI screen for?</h3>
+          <p class="text-muted small mb-0">EyeCare AI screens retinal fundus photographs for Diabetic Retinopathy across five clinical severity grades (Grade 0 No DR to Grade 4 Proliferative DR) and generates a visual Grad-CAM heatmap highlighting affected retinal regions.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 bg-light rounded-3 h-100 border">
+          <h3 class="h6 fw-bold text-dark mb-1">Is EyeCare AI a medical diagnosis?</h3>
+          <p class="text-muted small mb-0">No. EyeCare AI is an AI screening aid for early risk assessment, not a standalone medical diagnosis. Always consult a qualified ophthalmologist for clinical diagnosis and treatment.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 bg-light rounded-3 h-100 border">
+          <h3 class="h6 fw-bold text-dark mb-1">What happens if I upload a non-retinal photo?</h3>
+          <p class="text-muted small mb-0">Every upload goes through an automated OpenCV fundus validation check before the AI model runs. Non-retinal images are rejected so the model only analyzes genuine retinal fundus photographs.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 bg-light rounded-3 h-100 border">
+          <h3 class="h6 fw-bold text-dark mb-1">Can I compare eye surgery and treatment prices across hospitals?</h3>
+          <p class="text-muted small mb-0">Yes. You can compare sample INR price ranges for Cataract Surgery, LASIK, Retinal Laser Photocoagulation, Anti-VEGF injections, and Vitrectomy across verified eye hospitals and book appointments online.</p>
         </div>
       </div>
     </div>

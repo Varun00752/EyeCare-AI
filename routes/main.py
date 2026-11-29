@@ -1,7 +1,19 @@
-from flask import Blueprint, render_template, request, abort
+import os
+from flask import Blueprint, render_template, request, abort, Response
 from models import db, Hospital, Procedure, HospitalProcedure
 
 main_bp = Blueprint("main", __name__)
+
+
+def _site_base_url():
+    """Return canonical base URL (prefers SITE_URL env or current request origin)."""
+    env_url = os.environ.get("SITE_URL", "").strip().rstrip("/")
+    if env_url:
+        return env_url
+    root = request.url_root.rstrip("/")
+    if "vercel.app" in root and root.startswith("http://"):
+        root = "https://" + root[len("http://"):]
+    return root
 
 @main_bp.route("/")
 def index():
@@ -91,3 +103,115 @@ def compare():
         selected_city=city,
         results=comparison_results
     )
+
+
+@main_bp.route("/robots.txt")
+def robots_txt():
+    base = _site_base_url()
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /api/",
+        "Disallow: /admin/",
+        "Disallow: /hospital/",
+        "Disallow: /patient/",
+        "Disallow: /login",
+        "Disallow: /register",
+        "",
+        "User-agent: GPTBot",
+        "User-agent: OAI-SearchBot",
+        "User-agent: ChatGPT-User",
+        "User-agent: ClaudeBot",
+        "User-agent: PerplexityBot",
+        "User-agent: Google-Extended",
+        "Allow: /",
+        "",
+        f"Sitemap: {base}/sitemap.xml",
+    ]
+    return Response("\n".join(lines) + "\n", mimetype="text/plain")
+
+
+@main_bp.route("/sitemap.xml")
+def sitemap_xml():
+    base = _site_base_url()
+    approved_hospitals = Hospital.query.filter_by(approved=1).order_by(Hospital.id.asc()).all()
+
+    urls = [
+        (f"{base}/", "weekly", "1.0"),
+        (f"{base}/hospitals", "weekly", "0.9"),
+        (f"{base}/compare", "weekly", "0.9"),
+    ]
+    for h in approved_hospitals:
+        urls.append((f"{base}/hospitals/{h.id}", "monthly", "0.8"))
+
+    xml_items = []
+    for loc, freq, prio in urls:
+        xml_items.append(
+            f"  <url>\n"
+            f"    <loc>{loc}</loc>\n"
+            f"    <changefreq>{freq}</changefreq>\n"
+            f"    <priority>{prio}</priority>\n"
+            f"  </url>"
+        )
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(xml_items)
+        + "\n</urlset>\n"
+    )
+    return Response(xml, mimetype="application/xml")
+
+
+@main_bp.route("/llms.txt")
+def llms_txt():
+    base = _site_base_url()
+    approved_hospitals = Hospital.query.filter_by(approved=1).order_by(Hospital.name.asc()).all()
+    cities = sorted({h.city for h in approved_hospitals if h.city})
+
+    lines = [
+        "# EyeCare AI",
+        "",
+        "> Intelligent Diabetic Retinopathy (DR) screening aid with Grad-CAM visual explanations, retinal fundus validation, eye-care hospital directory, and transparent procedure price comparison.",
+        "",
+        "Note: EyeCare AI is an AI screening aid, not a medical diagnosis. Always consult a qualified ophthalmologist.",
+        "",
+        "## Key Pages",
+        f"- [Home & Platform Overview]({base}/): Retinal DR screening (Grades 0-4), Grad-CAM heatmaps, and platform metrics.",
+        f"- [Approved Eye Hospitals Directory]({base}/hospitals): Browse verified eye hospitals across {', '.join(cities)}.",
+        f"- [Compare Eye Procedure Prices]({base}/compare): Compare sample INR price ranges across approved eye hospitals.",
+        f"- [Full Reference]({base}/llms-full.txt): Detailed list of DR grades, hospitals, and eye procedures.",
+    ]
+    return Response("\n".join(lines) + "\n", mimetype="text/plain; charset=utf-8")
+
+
+@main_bp.route("/llms-full.txt")
+def llms_full_txt():
+    base = _site_base_url()
+    approved_hospitals = Hospital.query.filter_by(approved=1).order_by(Hospital.name.asc()).all()
+    procedures = Procedure.query.order_by(Procedure.name.asc()).all()
+
+    lines = [
+        "# EyeCare AI — Complete Platform Reference",
+        "",
+        f"Base URL: {base}",
+        "",
+        "## Diabetic Retinopathy (DR) Grading Scale",
+        "- Grade 0 — No DR: No signs detected. Repeat screening every 12 months.",
+        "- Grade 1 — Mild: Mild changes. Control blood sugar, re-screen in 6-12 months.",
+        "- Grade 2 — Moderate: Consult an ophthalmologist within 1-3 months.",
+        "- Grade 3 — Severe: Consult an ophthalmologist urgently.",
+        "- Grade 4 — Proliferative DR: Seek immediate specialist care.",
+        "",
+        "## Approved Eye Hospitals",
+    ]
+    for h in approved_hospitals:
+        lines.append(f"- {h.name} ({h.city}) — {base}/hospitals/{h.id}")
+        if h.description:
+            lines.append(f"  {h.description}")
+
+    lines.extend(["", "## Eye Care Procedures Covered"])
+    for p in procedures:
+        lines.append(f"- {p.name} ({p.category}): {p.description}")
+
+    return Response("\n".join(lines) + "\n", mimetype="text/plain; charset=utf-8")

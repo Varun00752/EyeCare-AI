@@ -1,9 +1,41 @@
 {% extends "base.html" %}
-{% block title %}{{ hospital.name }} - EyeCare AI{% endblock %}
+{% block title %}{{ hospital.name }} ({{ hospital.city }}) — EyeCare AI{% endblock %}
+{% block meta_description %}{{ hospital.name }} in {{ hospital.city }}: view ophthalmology procedures, transparent INR sample price ranges, contact details, and book an eye consultation on EyeCare AI.{% endblock %}
+{% block og_title %}{{ hospital.name }} ({{ hospital.city }}) — EyeCare AI{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ url_for('main.index', _external=True) }}"},
+    {"@type": "ListItem", "position": 2, "name": "Hospitals", "item": "{{ url_for('main.hospitals', _external=True) }}"},
+    {"@type": "ListItem", "position": 3, "name": {{ hospital.name|tojson }}, "item": "{{ url_for('main.hospital_detail', hospital_id=hospital.id, _external=True) }}"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": {{ hospital.name|tojson }},
+  "description": {{ (hospital.description or 'Specialized eye surgery and retinal laser care center.')|tojson }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ (hospital.address or '')|tojson }},
+    "addressLocality": {{ hospital.city|tojson }},
+    "addressCountry": "IN"
+  },
+  "telephone": {{ (hospital.phone or '')|tojson }},
+  "url": "{{ url_for('main.hospital_detail', hospital_id=hospital.id, _external=True) }}"
+}
+</script>
+{% endblock %}
 {% block content %}
 <div class="container py-2">
   <nav aria-label="breadcrumb" class="mb-3">
-    <ol class="breadcrumb">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Home</a></li>
       <li class="breadcrumb-item"><a href="{{ url_for('main.hospitals') }}">Hospitals</a></li>
       <li class="breadcrumb-item active" aria-current="page">{{ hospital.name }}</li>
     </ol>
@@ -16,7 +48,7 @@
           <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-patch-check-fill me-1"></i>Verified Partner Hospital</span>
           <span class="badge bg-light text-dark border"><i class="bi bi-geo-alt me-1"></i>{{ hospital.city }}</span>
         </div>
-        <h2 class="fw-bold mb-2">{{ hospital.name }}</h2>
+        <h1 class="h2 fw-bold mb-2">{{ hospital.name }}</h1>
         <p class="text-muted mb-2"><i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ hospital.address or 'Address on request' }}</p>
         {% if hospital.phone %}
           <p class="text-muted mb-2"><i class="bi bi-telephone-fill text-primary me-1"></i>{{ hospital.phone }}</p>

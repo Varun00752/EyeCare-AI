@@ -1,11 +1,31 @@
 {% extends "base.html" %}
-{% block title %}Procedure Price Comparison - EyeCare AI{% endblock %}
+{% block title %}{{ (selected_procedure_obj.name + ' Price Comparison') if selected_procedure_obj else 'Eye Procedure Price Comparison' }} — EyeCare AI{% endblock %}
+{% block meta_description %}Compare estimated eye procedure prices in INR across verified Indian eye hospitals—including Cataract surgery, LASIK, Retinal Laser, and Anti-VEGF injections on EyeCare AI.{% endblock %}
+{% block og_title %}Eye Procedure Price Comparison — EyeCare AI{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ url_for('main.index', _external=True) }}"},
+    {"@type": "ListItem", "position": 2, "name": "Compare Prices", "item": "{{ url_for('main.compare', _external=True) }}"}
+  ]
+}
+</script>
+{% endblock %}
 {% block head %}
 <!-- Chart.js CDN -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 {% endblock %}
 {% block content %}
 <div class="container py-3">
+  <nav aria-label="breadcrumb" class="mb-2">
+    <ol class="breadcrumb small mb-0">
+      <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Compare Prices</li>
+    </ol>
+  </nav>
   <!-- Header Section -->
   <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
     <div>
@@ -13,7 +33,7 @@
         <span class="badge badge-teal"><i class="bi bi-bar-chart-line-fill me-1"></i> Cost Transparency</span>
         <span class="badge bg-light text-muted border">Sample prices for demo</span>
       </div>
-      <h2 class="fw-bold mb-1"><i class="bi bi-tags text-teal me-2"></i>Procedure Price Comparison</h2>
+      <h1 class="h2 fw-bold mb-1"><i class="bi bi-tags text-teal me-2"></i>Procedure Price Comparison</h1>
       <p class="text-muted small mb-0">Compare estimated procedure costs across verified eye hospitals to make informed clinical and financial decisions.</p>
     </div>
     {% if selected_procedure_obj %}
