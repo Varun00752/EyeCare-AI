@@ -1,11 +1,14 @@
 import os
+import secrets
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 IS_VERCEL = bool(os.environ.get("VERCEL"))
 
 class Config:
-    # Secret key from environment variable with development fallback
-    SECRET_KEY = os.environ.get("SECRET_KEY", "eyecare-super-secret-development-key-2024")
+    SECRET_KEY = os.environ.get("SECRET_KEY")
+    if IS_VERCEL and not SECRET_KEY:
+        raise RuntimeError("Set SECRET_KEY in the deployment environment.")
+    SECRET_KEY = SECRET_KEY or secrets.token_hex(32)
 
     # On Vercel, the root /var/task filesystem is read-only.
     # Therefore, SQLite database and runtime upload directories must use /tmp.

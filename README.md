@@ -75,6 +75,9 @@ pip install -r requirements.txt
 
 ### 3. Initialize & Seed the Database
 Populates default procedures, administrator credentials, sample patient, and pre-approved partner eye hospitals with realistic procedure price ranges:
+
+Before seeding a fresh database, set `SEED_ADMIN_PASSWORD`, `SEED_PATIENT_PASSWORD`, and `SEED_HOSPITAL_PASSWORD` in the environment. Set `SECRET_KEY` to a strong random value for a stable session key; Vercel requires it. `.env.example` contains placeholders only and is not loaded automatically. For local demo accounts, the seed passwords must match the demo-only values shown on the login page; do not reuse them for real accounts.
+
 ```bash
 python seed.py
 ```
@@ -91,14 +94,14 @@ Open your browser and navigate to: **[http://127.0.0.1:5000](http://127.0.0.1:50
 
 | Role | Email Address | Password | Features & Portal Access |
 |---|---|---|---|
-| **Admin** | `admin@eyecare.com` | `Admin@123` | Hospital verification (Approve/Reject), master procedure catalog, disease stats |
-| **Patient** | `patient@eyecare.com` | `Patient@123` | Upload retinal scans, view Grad-CAM heatmaps, download PDF, book appointments |
-| **Hospital 1** | `hospital1@eyecare.com` | `Hospital@123` | Nethra Institute (Bengaluru) &ndash; manage procedures/prices, review bookings |
-| **Hospital 2** | `hospital2@eyecare.com` | `Hospital@123` | Shankara Vision Hospital (Bengaluru) |
-| **Hospital 3** | `hospital3@eyecare.com` | `Hospital@123` | Dr. Mohan Retinal Eye Foundation (Chennai) |
-| **Hospital 4** | `hospital4@eyecare.com` | `Hospital@123` | Prasad Eye Institute & Laser Center (Hyderabad) |
-| **Hospital 5** | `hospital5@eyecare.com` | `Hospital@123` | Bombay City Eye & Retina Clinic (Mumbai) |
-| **Hospital 6** | `hospital6@eyecare.com` | `Hospital@123` | Metro Retina & Cornea Hospital (Mumbai) |
+| **Admin** | `admin@eyecare.com` | `SEED_ADMIN_PASSWORD` | Hospital verification (Approve/Reject), master procedure catalog, disease stats |
+| **Patient** | `patient@eyecare.com` | `SEED_PATIENT_PASSWORD` | Upload retinal scans, view Grad-CAM heatmaps, download PDF, book appointments |
+| **Hospital 1** | `hospital1@eyecare.com` | `SEED_HOSPITAL_PASSWORD` | Nethra Institute (Bengaluru) &ndash; manage procedures/prices, review bookings |
+| **Hospital 2** | `hospital2@eyecare.com` | `SEED_HOSPITAL_PASSWORD` | Shankara Vision Hospital (Bengaluru) |
+| **Hospital 3** | `hospital3@eyecare.com` | `SEED_HOSPITAL_PASSWORD` | Dr. Mohan Retinal Eye Foundation (Chennai) |
+| **Hospital 4** | `hospital4@eyecare.com` | `SEED_HOSPITAL_PASSWORD` | Prasad Eye Institute & Laser Center (Hyderabad) |
+| **Hospital 5** | `hospital5@eyecare.com` | `SEED_HOSPITAL_PASSWORD` | Bombay City Eye & Retina Clinic (Mumbai) |
+| **Hospital 6** | `hospital6@eyecare.com` | `SEED_HOSPITAL_PASSWORD` | Metro Retina & Cornea Hospital (Mumbai) |
 
 ---
 

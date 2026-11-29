@@ -12,8 +12,20 @@ venv/
 env/
 ENV/
 
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+.secrets/
+
 # SQLite database file (users can generate fresh with python seed.py)
 *.db
+*.sqlite
 *.sqlite3
 
 # Uploaded and generated runtime media (preserve folders via .gitkeep)
@@ -23,6 +35,8 @@ static/heatmaps/*
 !static/heatmaps/.gitkeep
 static/reports/*
 !static/reports/.gitkeep
+instance/
+*.log
 
 # IDE and system metadata
 .vscode/

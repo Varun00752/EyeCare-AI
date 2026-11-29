@@ -3,6 +3,8 @@ seed.py - Populates sample data for EyeCare AI.
 Run once: python seed.py
 """
 
+import os
+
 from models import db, User, Patient, Hospital, Procedure, HospitalProcedure
 
 def populate_seed_data():
@@ -10,6 +12,18 @@ def populate_seed_data():
     Populates seed data within an active Flask application context.
     Safe to call during initial startup or manual command.
     """
+    seed_passwords = {
+        "SEED_ADMIN_PASSWORD": os.environ.get("SEED_ADMIN_PASSWORD"),
+        "SEED_PATIENT_PASSWORD": os.environ.get("SEED_PATIENT_PASSWORD"),
+        "SEED_HOSPITAL_PASSWORD": os.environ.get("SEED_HOSPITAL_PASSWORD"),
+    }
+    missing_passwords = [name for name, value in seed_passwords.items() if not value]
+    if missing_passwords:
+        raise RuntimeError(
+            "Set seed passwords in the environment before initializing demo accounts: "
+            + ", ".join(missing_passwords)
+        )
+
     db.create_all()
 
     print("Seeding database...")
@@ -23,7 +37,7 @@ def populate_seed_data():
             email=admin_email,
             role="admin"
         )
-        admin_user.set_password("Admin@123")
+        admin_user.set_password(seed_passwords["SEED_ADMIN_PASSWORD"])
         db.session.add(admin_user)
         print("  Created Admin:", admin_email)
     else:
@@ -38,7 +52,7 @@ def populate_seed_data():
             email=patient_email,
             role="patient"
         )
-        patient_user.set_password("Patient@123")
+        patient_user.set_password(seed_passwords["SEED_PATIENT_PASSWORD"])
         db.session.add(patient_user)
         db.session.flush()
 
@@ -243,7 +257,7 @@ def populate_seed_data():
                 email=hdata["email"],
                 role="hospital"
             )
-            h_user.set_password("Hospital@123")
+            h_user.set_password(seed_passwords["SEED_HOSPITAL_PASSWORD"])
             db.session.add(h_user)
             db.session.flush()
 
@@ -263,7 +277,7 @@ def populate_seed_data():
                 alt_u = User.query.filter_by(email=hdata["alt_email"]).first()
                 if not alt_u:
                     alt_u = User(name=hdata["name"], email=hdata["alt_email"], role="hospital")
-                    alt_u.set_password("Hospital@123")
+                    alt_u.set_password(seed_passwords["SEED_HOSPITAL_PASSWORD"])
                     db.session.add(alt_u)
 
             # Add procedures and prices
