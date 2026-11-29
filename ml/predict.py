@@ -132,22 +132,24 @@ def crop_black_borders(img, tol=10):
     return check_shape
 
 
-def preprocess(path, img_size=380):
+def preprocess(path, img_size=256):
     """
-    Preprocess fundus image to match EfficientNetB3 training:
+    Preprocess fundus image to match the model's 256x256 input:
     1. Read and crop black borders
-    2. Resize to 380x380 (or target img_size)
-    3. Apply Ben Graham local color normalization
-    4. Return float32 array with pixel values in 0-255
+    2. Resize to 256x256 (or target img_size)
+    3. Apply CLAHE to the L channel in LAB color space
+    4. Return BGR float32 values in the 0-255 range
     """
     img, warning = validate_image(path)
     cropped = crop_black_borders(img)
     resized = cv2.resize(cropped, (img_size, img_size), interpolation=cv2.INTER_AREA)
 
-    # Ben Graham local color normalization (matches Kaggle training)
-    enhanced_bgr = cv2.addWeighted(resized, 4, cv2.GaussianBlur(resized, (0, 0), img_size / 30), -4, 128)
+    lab = cv2.cvtColor(resized, cv2.COLOR_BGR2LAB)
+    lightness, channel_a, channel_b = cv2.split(lab)
+    lightness = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(lightness)
+    enhanced_lab = cv2.merge((lightness, channel_a, channel_b))
+    enhanced_bgr = cv2.cvtColor(enhanced_lab, cv2.COLOR_LAB2BGR)
 
-    # Pixel values in 0-255 as required by EfficientNet
     return enhanced_bgr.astype(np.float32), warning
 
 
@@ -194,7 +196,8 @@ def grad_cam(model, preprocessed_img, last_conv="top_conv"):
 
     try:
         import tensorflow as tf
-        img_input = np.expand_dims(preprocessed_img, axis=0)
+        img_rgb = cv2.cvtColor(preprocessed_img, cv2.COLOR_BGR2RGB)
+        img_input = np.expand_dims(img_rgb, axis=0)
 
         # Check if backbone is a nested Functional model (e.g. efficientnetb3)
         nested_backbone = None
@@ -268,8 +271,9 @@ def predict_dr(image_path, output_dir=None):
 
     if model is not None:
         try:
-            # Inference with 0-255 float32 input (no extra normalization)
-            img_input = np.expand_dims(preprocessed_img, axis=0)
+            # The model's normalization layer expects RGB pixels in the 0-255 range.
+            img_rgb = cv2.cvtColor(preprocessed_img, cv2.COLOR_BGR2RGB)
+            img_input = np.expand_dims(img_rgb, axis=0)
             preds = model.predict(img_input, verbose=0)[0]
             grade = int(np.argmax(preds))
             confidence = float(preds[grade])
