@@ -132,24 +132,22 @@ def crop_black_borders(img, tol=10):
     return check_shape
 
 
-def preprocess(path, img_size=256):
+def preprocess(path, img_size=380):
     """
-    Preprocess fundus image to match the model's 256x256 input:
+    Preprocess fundus image to match EfficientNetB3 training:
     1. Read and crop black borders
-    2. Resize to 256x256 (or target img_size)
-    3. Apply CLAHE to the L channel in LAB color space
-    4. Return BGR float32 values in the 0-255 range
+    2. Resize to 380x380 (or target img_size)
+    3. Apply Ben Graham local color normalization
+    4. Return float32 array with pixel values in 0-255
     """
     img, warning = validate_image(path)
     cropped = crop_black_borders(img)
     resized = cv2.resize(cropped, (img_size, img_size), interpolation=cv2.INTER_AREA)
 
-    lab = cv2.cvtColor(resized, cv2.COLOR_BGR2LAB)
-    lightness, channel_a, channel_b = cv2.split(lab)
-    lightness = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(lightness)
-    enhanced_lab = cv2.merge((lightness, channel_a, channel_b))
-    enhanced_bgr = cv2.cvtColor(enhanced_lab, cv2.COLOR_LAB2BGR)
+    # Ben Graham local color normalization (matches Kaggle training)
+    enhanced_bgr = cv2.addWeighted(resized, 4, cv2.GaussianBlur(resized, (0, 0), img_size / 30), -4, 128)
 
+    # Pixel values in 0-255 as required by EfficientNet
     return enhanced_bgr.astype(np.float32), warning
 
 
