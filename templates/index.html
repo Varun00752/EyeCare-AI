@@ -8,7 +8,7 @@
   "@type": "WebSite",
   "name": "EyeCare AI",
   "url": "{{ url_for('main.index', _external=True) }}",
-  "description": "Diabetic Retinopathy screening aid with Grad-CAM heatmaps, eye hospital directory, and transparent procedure price comparison."
+  "description": "Intelligent Diabetic Retinopathy screening aid with Grad-CAM heatmaps, eye hospital directory, and transparent procedure price comparison."
 }
 </script>
 <script type="application/ld+json">
@@ -18,7 +18,7 @@
   "name": "EyeCare AI",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "Web",
-  "description": "Diabetic Retinopathy screening aid using EfficientNet and Grad-CAM explainability, with hospital procedure price comparison and specialist appointment booking."
+  "description": "AI-powered Diabetic Retinopathy screening aid using EfficientNet and Grad-CAM explainability, with hospital procedure price comparison and specialist appointment booking."
 }
 </script>
 <script type="application/ld+json">
@@ -63,198 +63,442 @@
 </script>
 {% endblock %}
 {% block content %}
-<div class="container ec-landing">
-  <!-- Asymmetric Split Hero: Calm Copy + Real Product Preview -->
-  <section class="ec-hero-wrap">
-    <div class="row align-items-center g-4 g-lg-5">
-      <div class="col-lg-7">
-        <div class="ec-eyebrow">
-          <span class="ec-eyebrow-dot" aria-hidden="true"></span>
-          <span>Retinal screening &amp; hospital pricing</span>
-        </div>
-        <h1 class="ec-hero-title">Screen retinal photos for diabetic retinopathy in seconds</h1>
-        <p class="ec-hero-sub">
-          Upload a fundus photograph for 5-grade classification and a Grad-CAM lesion map, then compare procedure prices across verified eye hospitals in India.
-        </p>
-        <div class="d-flex flex-wrap gap-3">
-          {% if current_user.is_authenticated and current_user.role == 'patient' %}
-            <a href="{{ url_for('patient.scan_new') }}" class="ec-btn-primary">
-              <i class="bi bi-upload"></i>
-              <span>Start retinal scan</span>
-            </a>
-          {% else %}
-            <a href="{{ url_for('auth.register_patient') }}" class="ec-btn-primary">
-              <i class="bi bi-person-plus"></i>
-              <span>Create patient account</span>
-            </a>
-          {% endif %}
-          <a href="{{ url_for('main.compare') }}" class="ec-btn-secondary">
-            <i class="bi bi-bar-chart-line"></i>
-            <span>Compare hospital prices</span>
+<div class="container">
+  <!-- Hero Section with Deep Medical Gradient & Ambient Motion Graphics -->
+  <div class="p-5 mb-4 hero-gradient text-white rounded-4 shadow-lg position-relative" id="heroSection">
+    <!-- Ambient Floating Aurora Orbs -->
+    <div class="hero-aurora-orb hero-orb-1"></div>
+    <div class="hero-aurora-orb hero-orb-2"></div>
+    <div class="hero-aurora-orb hero-orb-3"></div>
+
+    <!-- Interactive Retinal Neural Motion Canvas -->
+    <canvas id="retinaMotionCanvas" class="position-absolute top-0 start-0 w-100 h-100" style="z-index: 1; pointer-events: none;"></canvas>
+
+    <div class="container-fluid py-3 position-relative" style="z-index: 2;">
+      <h1 class="display-4 fw-bold mb-3 tracking-tight text-white">Intelligent Eye Screening &amp; Hospital Care Network</h1>
+      <p class="col-md-9 fs-5 mb-4 text-white text-opacity-75 leading-relaxed">
+        Early detection of Diabetic Retinopathy saves vision. Upload your retinal fundus photographs for automated 5-grade AI classification, visual Grad-CAM heatmaps, upfront procedure price comparisons, and direct specialist booking.
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        {% if current_user.is_authenticated and current_user.role == 'patient' %}
+          <a href="{{ url_for('patient.scan_new') }}" class="btn btn-light btn-lg px-4 fw-bold text-teal shadow-sm hero-action-btn">
+            <i class="bi bi-camera me-2"></i>Start Free Scan
           </a>
+        {% else %}
+          <a href="{{ url_for('auth.register_patient') }}" class="btn btn-light btn-lg px-4 fw-bold text-teal shadow-sm hero-action-btn">
+            <i class="bi bi-person-plus me-2"></i>Get Started as Patient
+          </a>
+        {% endif %}
+        <a href="{{ url_for('main.compare') }}" class="btn btn-outline-light btn-lg px-4 fw-semibold hero-action-btn">
+          <i class="bi bi-tags me-2"></i>Compare Prices
+        </a>
+        <a href="{{ url_for('main.hospitals') }}" class="btn btn-outline-light btn-lg px-4 fw-semibold hero-action-btn">
+          <i class="bi bi-hospital me-2"></i>Find Hospitals
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical Disclaimer Notice -->
+  <div class="medical-disclaimer-box mb-4 d-flex align-items-center shadow-sm">
+    <i class="bi bi-shield-exclamation fs-4 me-3 text-teal"></i>
+    <div class="small">
+      <strong>Clinical Screening Notice:</strong> EyeCare AI is an assistive pre-screening aid designed to detect retinal vascular abnormalities. It does not replace a dilated clinical examination by a qualified ophthalmologist.
+    </div>
+  </div>
+
+  <!-- 3 Primary Feature Highlights -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="card h-100 p-3 hover-shadow border-0 bg-white">
+        <div class="card-body d-flex flex-column">
+          <div class="rounded-3 bg-teal-gradient d-inline-flex p-3 text-white mb-3 shadow-sm" style="width: 52px; height: 52px; align-items: center; justify-content: center;">
+            <i class="bi bi-eye fs-4"></i>
+          </div>
+          <h4 class="card-title fw-bold text-dark">Instant DR Screening</h4>
+          <p class="card-text text-muted small flex-grow-1">
+            Upload retinal fundus images and receive instant Diabetic Retinopathy severity grading (Grades 0 to 4) with confidence probabilities and explainable Grad-CAM lesion heatmaps.
+          </p>
+          {% if current_user.is_authenticated and current_user.role == 'patient' %}
+            <a href="{{ url_for('patient.scan_new') }}" class="btn btn-sm btn-outline-primary mt-2">Upload Retinal Scan &rarr;</a>
+          {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn btn-sm btn-outline-primary mt-2">Try Free Screening &rarr;</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 p-3 hover-shadow border-0 bg-white">
+        <div class="card-body d-flex flex-column">
+          <div class="rounded-3 bg-teal-gradient d-inline-flex p-3 text-white mb-3 shadow-sm" style="width: 52px; height: 52px; align-items: center; justify-content: center;">
+            <i class="bi bi-currency-rupee fs-4"></i>
+          </div>
+          <h4 class="card-title fw-bold text-dark">Cost Transparency</h4>
+          <p class="card-text text-muted small flex-grow-1">
+            Compare procedure price ranges side by side across verified eye centers for Cataract Surgery, Retinal Lasers, Anti-VEGF Injections, and Vitrectomy. Filter by city to find the best rate.
+          </p>
+          <a href="{{ url_for('main.compare') }}" class="btn btn-sm btn-outline-primary mt-2">Compare Procedure Prices &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 p-3 hover-shadow border-0 bg-white">
+        <div class="card-body d-flex flex-column">
+          <div class="rounded-3 bg-teal-gradient d-inline-flex p-3 text-white mb-3 shadow-sm" style="width: 52px; height: 52px; align-items: center; justify-content: center;">
+            <i class="bi bi-hospital fs-4"></i>
+          </div>
+          <h4 class="card-title fw-bold text-dark">Verified Eye Centers</h4>
+          <p class="card-text text-muted small flex-grow-1">
+            Browse verified ophthalmology clinics and specialty eye centers across major cities. Read facility descriptions, view direct contact lines, and book clinical appointments seamlessly.
+          </p>
+          <a href="{{ url_for('main.hospitals') }}" class="btn btn-sm btn-outline-primary mt-2">Explore Hospital Directory &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works & Clinical Impact -->
+  <div class="card border-0 bg-white shadow-sm p-4 mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="badge badge-teal mb-2"><i class="bi bi-diagram-3 me-1"></i> Triage Workflow</span>
+        <h3 class="fw-bold mb-3">How EyeCare AI Connects Screening to Care</h3>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex align-items-start">
+            <div class="rounded-circle bg-teal-gradient text-white d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 32px; height: 32px; font-weight: 700; font-size: 0.9rem;">1</div>
+            <div>
+              <div class="fw-bold text-dark">Upload Fundus Scan with Pre-Screening Guardrails</div>
+              <div class="text-muted small">Our automatic fundus checker inspects outer dark borders and retinal hue characteristics before inference to eliminate arbitrary non-retinal uploads.</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-start">
+            <div class="rounded-circle bg-teal-gradient text-white d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 32px; height: 32px; font-weight: 700; font-size: 0.9rem;">2</div>
+            <div>
+              <div class="fw-bold text-dark">Explainable AI Analysis &amp; Grad-CAM Visualization</div>
+              <div class="text-muted small">Deep convolutional neural networks compute the DR grade (0-4) while Grad-CAM overlays thermal heatmaps pinpointing microaneurysms and exudates.</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-start">
+            <div class="rounded-circle bg-teal-gradient text-white d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 32px; height: 32px; font-weight: 700; font-size: 0.9rem;">3</div>
+            <div>
+              <div class="fw-bold text-dark">Download Clinical PDF &amp; Schedule Care</div>
+              <div class="text-muted small">Download your comprehensive summary report and connect directly with accredited hospitals providing laser photocoagulation or injection therapies.</div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="col-lg-5">
-        <div class="ec-preview-card">
-          <div class="ec-preview-header">
-            <span class="ec-mono text-muted" style="font-size: 12px;">Sample screening output</span>
-            <span class="ec-mono" style="font-size: 12px; color: #0f766e;">Fundus check: Passed</span>
-          </div>
-          <div class="ec-fundus-frame">
-            <img src="{{ url_for('static', filename='img/sample_fundus_preview.png') }}"
-                 alt="Sample retinal fundus photograph showing optic disc and vessels"
-                 width="180" height="180"
-                 style="width: 164px; height: 164px; object-fit: contain; border-radius: 6px;">
-          </div>
-          <div class="d-flex justify-content-between align-items-baseline mb-2">
-            <span style="font-size: 15px; font-weight: 600; color: #111827;">Grade 0 · No DR</span>
-            <span class="ec-mono" style="font-size: 14px; font-weight: 500; color: #0d9488;">82.5% confidence</span>
-          </div>
-          <div class="ec-conf-track mb-3">
-            <div class="ec-conf-fill" style="width: 82.5%;"></div>
-          </div>
-          <div class="d-flex justify-content-between text-muted ec-mono" style="font-size: 12px;">
-            <span>Model: EfficientNet-B3</span>
-            <span>Grad-CAM ready</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Clinical Screening Notice -->
-  <div class="ec-surface-card d-flex align-items-start gap-3 mb-4" style="padding: 16px 20px;">
-    <i class="bi bi-shield-check text-muted mt-1" style="font-size: 18px;"></i>
-    <div style="font-size: 14px; color: #4b5565;">
-      <strong style="font-weight: 500; color: #111827;">Clinical screening notice:</strong> EyeCare AI is an assistive pre-screening aid for retinal vascular abnormalities. It does not replace a dilated eye exam by a qualified ophthalmologist.
-    </div>
-  </div>
-
-  <!-- Varied-Width Section: Workflow List + Sample Price Comparison -->
-  <div class="row g-4 mb-4">
-    <div class="col-lg-7">
-      <div class="ec-surface-card h-100">
-        <h2 class="ec-section-title">From retinal upload to specialist care</h2>
-        <p class="text-muted mb-3" style="font-size: 14px;">Three connected steps built for diabetic patients and eye clinics</p>
-
-        <div class="ec-step-row">
-          <div class="ec-step-index">01</div>
-          <div>
-            <div style="font-size: 15px; font-weight: 500; color: #111827; margin-bottom: 4px;">Validate fundus image quality</div>
-            <p class="mb-0" style="font-size: 14px; color: #4b5565;">
-              Every upload is checked for a dark border and circular retinal region before inference, blocking non-retinal photos automatically.
-            </p>
-          </div>
-        </div>
-
-        <div class="ec-step-row">
-          <div class="ec-step-index">02</div>
-          <div>
-            <div style="font-size: 15px; font-weight: 500; color: #111827; margin-bottom: 4px;">Grade severity &amp; inspect Grad-CAM</div>
-            <p class="mb-0" style="font-size: 14px; color: #4b5565;">
-              Classify scans from Grade 0 (No DR) to Grade 4 (Proliferative DR), view the lesion heatmap, and export a clinical PDF report.
-            </p>
-          </div>
-        </div>
-
-        <div class="ec-step-row">
-          <div class="ec-step-index">03</div>
-          <div>
-            <div style="font-size: 15px; font-weight: 500; color: #111827; margin-bottom: 4px;">Compare prices &amp; book a clinic</div>
-            <p class="mb-2" style="font-size: 14px; color: #4b5565;">
-              Filter verified eye hospitals by city, compare procedure cost ranges side by side, and request an appointment.
-            </p>
-            <div class="d-flex flex-wrap gap-3" style="font-size: 14px;">
-              <a href="{{ url_for('main.hospitals') }}" class="text-decoration-none" style="color: #0d9488; font-weight: 500;">Browse hospital directory &rarr;</a>
-              <a href="{{ url_for('auth.login') }}" class="text-decoration-none" style="color: #4b5565; font-weight: 500;">Sign in to portal &rarr;</a>
+        <div class="p-4 bg-light rounded-4 border">
+          <h6 class="fw-bold text-muted text-uppercase mb-3 small tracking-wider">Clinical Coverage &amp; Platform Metrics</h6>
+          <div class="row g-3 text-center">
+            <div class="col-6">
+              <div class="p-3 bg-white rounded-3 border shadow-sm">
+                <div class="stat-card-value text-teal">5</div>
+                <div class="stat-card-label mt-1">DR Severity Grades</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 bg-white rounded-3 border shadow-sm">
+                <div class="stat-card-value text-dark">&lt; 2s</div>
+                <div class="stat-card-label mt-1">Inference Speed</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 bg-white rounded-3 border shadow-sm">
+                <div class="stat-card-value text-dark">100%</div>
+                <div class="stat-card-label mt-1">Fundus Validated</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 bg-white rounded-3 border shadow-sm">
+                <div class="stat-card-value text-teal">Multi-City</div>
+                <div class="stat-card-label mt-1">Verified Centers</div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-lg-5">
-      <div class="ec-surface-card h-100 d-flex flex-column justify-content-between">
-        <div>
-          <div class="d-flex justify-content-between align-items-baseline mb-1">
-            <h2 class="ec-section-title mb-0">Sample procedure prices</h2>
-            <span class="ec-mono text-muted" style="font-size: 12px;">Cataract (INR)</span>
-          </div>
-          <p class="text-muted mb-3" style="font-size: 13px;">Demo starting rates across verified eye centers</p>
-
-          <div class="ec-price-row">
-            <div class="d-flex justify-content-between" style="font-size: 14px;">
-              <span style="color: #111827; font-weight: 500;">Aravind Eye Hospital · Chennai</span>
-              <span class="ec-mono" style="color: #0d9488; font-weight: 500;">₹15,000</span>
-            </div>
-            <div class="ec-price-track"><div class="ec-price-fill is-accent" style="width: 68%;"></div></div>
-          </div>
-
-          <div class="ec-price-row">
-            <div class="d-flex justify-content-between" style="font-size: 14px;">
-              <span style="color: #111827;">Sankara Eye Hospital · Bengaluru</span>
-              <span class="ec-mono" style="color: #4b5565;">₹18,000</span>
-            </div>
-            <div class="ec-price-track"><div class="ec-price-fill" style="width: 82%;"></div></div>
-          </div>
-
-          <div class="ec-price-row">
-            <div class="d-flex justify-content-between" style="font-size: 14px;">
-              <span style="color: #111827;">Narayana Nethralaya · Bengaluru</span>
-              <span class="ec-mono" style="color: #4b5565;">₹20,000</span>
-            </div>
-            <div class="ec-price-track"><div class="ec-price-fill" style="width: 91%;"></div></div>
-          </div>
-
-          <div class="ec-price-row">
-            <div class="d-flex justify-content-between" style="font-size: 14px;">
-              <span style="color: #111827;">Dr. Agarwal's Eye · Chennai</span>
-              <span class="ec-mono" style="color: #4b5565;">₹22,000</span>
-            </div>
-            <div class="ec-price-track"><div class="ec-price-fill" style="width: 100%;"></div></div>
-          </div>
-        </div>
-
-        <div class="pt-3 mt-3" style="border-top: 1px solid rgba(17, 24, 39, 0.08);">
-          <a href="{{ url_for('main.compare') }}" class="text-decoration-none" style="font-size: 14px; font-weight: 500; color: #0d9488;">
-            Open interactive price comparison &rarr;
-          </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Frequently Asked Questions (Matches FAQPage JSON-LD) -->
-  <section class="ec-surface-card mb-2">
-    <h2 class="ec-section-title">Frequently asked questions</h2>
-    <p class="text-muted mb-4" style="font-size: 14px;">Details on Diabetic Retinopathy screening, Grad-CAM maps, and hospital comparison</p>
-    <div class="row g-3">
+  <!-- Frequently Asked Questions (Structured for Patients & AI Search) -->
+  <div class="card p-4 p-md-5 border-0 shadow-sm bg-white mt-4 mb-2">
+    <div class="mb-3">
+      <span class="badge badge-teal mb-2">FAQ</span>
+      <h2 class="h4 fw-bold text-dark mb-1">Frequently Asked Questions</h2>
+      <p class="text-muted small mb-0">Quick answers on Diabetic Retinopathy screening, Grad-CAM explainability, and hospital price comparison.</p>
+    </div>
+    <div class="row g-3 mt-1">
       <div class="col-md-6">
-        <div class="p-3 rounded-3 h-100" style="background-color: #f5f7fa; border: 1px solid rgba(17, 24, 39, 0.07);">
-          <h3 style="font-size: 15px; font-weight: 500; color: #111827; margin-bottom: 6px;">What does EyeCare AI screen for?</h3>
-          <p class="mb-0" style="font-size: 14px; color: #4b5565;">EyeCare AI screens retinal fundus photographs for Diabetic Retinopathy across five clinical severity grades (Grade 0 No DR to Grade 4 Proliferative DR) and generates a visual Grad-CAM heatmap highlighting affected retinal regions.</p>
+        <div class="p-3 bg-light rounded-3 h-100 border">
+          <h3 class="h6 fw-bold text-dark mb-1">What does EyeCare AI screen for?</h3>
+          <p class="text-muted small mb-0">EyeCare AI screens retinal fundus photographs for Diabetic Retinopathy across five clinical severity grades (Grade 0 No DR to Grade 4 Proliferative DR) and generates a visual Grad-CAM heatmap highlighting affected retinal regions.</p>
         </div>
       </div>
       <div class="col-md-6">
-        <div class="p-3 rounded-3 h-100" style="background-color: #f5f7fa; border: 1px solid rgba(17, 24, 39, 0.07);">
-          <h3 style="font-size: 15px; font-weight: 500; color: #111827; margin-bottom: 6px;">Is EyeCare AI a medical diagnosis?</h3>
-          <p class="mb-0" style="font-size: 14px; color: #4b5565;">No. EyeCare AI is an AI screening aid for early risk assessment, not a standalone medical diagnosis. Always consult a qualified ophthalmologist for clinical diagnosis and treatment.</p>
+        <div class="p-3 bg-light rounded-3 h-100 border">
+          <h3 class="h6 fw-bold text-dark mb-1">Is EyeCare AI a medical diagnosis?</h3>
+          <p class="text-muted small mb-0">No. EyeCare AI is an AI screening aid for early risk assessment, not a standalone medical diagnosis. Always consult a qualified ophthalmologist for clinical diagnosis and treatment.</p>
         </div>
       </div>
       <div class="col-md-6">
-        <div class="p-3 rounded-3 h-100" style="background-color: #f5f7fa; border: 1px solid rgba(17, 24, 39, 0.07);">
-          <h3 style="font-size: 15px; font-weight: 500; color: #111827; margin-bottom: 6px;">What happens if I upload a non-retinal photo?</h3>
-          <p class="mb-0" style="font-size: 14px; color: #4b5565;">Every upload goes through an automated OpenCV fundus validation check before the AI model runs. Non-retinal images are rejected so the model only analyzes genuine retinal fundus photographs.</p>
+        <div class="p-3 bg-light rounded-3 h-100 border">
+          <h3 class="h6 fw-bold text-dark mb-1">What happens if I upload a non-retinal photo?</h3>
+          <p class="text-muted small mb-0">Every upload goes through an automated OpenCV fundus validation check before the AI model runs. Non-retinal images are rejected so the model only analyzes genuine retinal fundus photographs.</p>
         </div>
       </div>
       <div class="col-md-6">
-        <div class="p-3 rounded-3 h-100" style="background-color: #f5f7fa; border: 1px solid rgba(17, 24, 39, 0.07);">
-          <h3 style="font-size: 15px; font-weight: 500; color: #111827; margin-bottom: 6px;">Can I compare eye surgery and treatment prices across hospitals?</h3>
-          <p class="mb-0" style="font-size: 14px; color: #4b5565;">Yes. You can compare sample INR price ranges for Cataract Surgery, LASIK, Retinal Laser Photocoagulation, Anti-VEGF injections, and Vitrectomy across verified eye hospitals and book appointments online.</p>
+        <div class="p-3 bg-light rounded-3 h-100 border">
+          <h3 class="h6 fw-bold text-dark mb-1">Can I compare eye surgery and treatment prices across hospitals?</h3>
+          <p class="text-muted small mb-0">Yes. You can compare sample INR price ranges for Cataract Surgery, LASIK, Retinal Laser Photocoagulation, Anti-VEGF injections, and Vitrectomy across verified eye hospitals and book appointments online.</p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 </div>
+
+<!-- Retinal Neural Motion Graphic Canvas Script -->
+<script>
+(function() {
+  const hero = document.getElementById('heroSection');
+  const canvas = document.getElementById('retinaMotionCanvas');
+  if (!hero || !canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let animationId = null;
+  let isVisible = true;
+
+  // Mouse tracking relative to hero
+  const mouse = { x: -1000, y: -1000, active: false };
+
+  hero.addEventListener('mousemove', function(e) {
+    const rect = hero.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+    mouse.active = true;
+  });
+
+  hero.addEventListener('mouseleave', function() {
+    mouse.active = false;
+    mouse.x = -1000;
+    mouse.y = -1000;
+  });
+
+  // Color palette: Medical Cyan, Emerald, Soft Amber
+  const colors = [
+    { r: 56, g: 189, b: 248 },   // Cyan
+    { r: 45, g: 212, b: 191 },   // Teal
+    { r: 52, g: 211, b: 153 },   // Emerald
+    { r: 251, g: 191, b: 36 }    // Optic Amber
+  ];
+
+  // Neural Node Class
+  class Node {
+    constructor() {
+      this.reset(true);
+    }
+
+    reset(initial) {
+      this.x = initial ? Math.random() * width : (Math.random() > 0.5 ? 0 : width);
+      this.y = initial ? Math.random() * height : Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.65;
+      this.vy = (Math.random() - 0.5) * 0.65;
+      this.radius = Math.random() * 2.2 + 1.2;
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+      this.baseAlpha = Math.random() * 0.45 + 0.35;
+      this.pulse = Math.random() * Math.PI * 2;
+      this.pulseSpeed = 0.02 + Math.random() * 0.02;
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.pulse += this.pulseSpeed;
+
+      // Mouse interactive slight attraction
+      if (mouse.active) {
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 140 && dist > 5) {
+          const force = (140 - dist) / 140 * 0.015;
+          this.x += dx * force;
+          this.y += dy * force;
+        }
+      }
+
+      // Screen wrapping
+      if (this.x < -10) this.x = width + 10;
+      if (this.x > width + 10) this.x = -10;
+      if (this.y < -10) this.y = height + 10;
+      if (this.y > height + 10) this.y = -10;
+    }
+
+    draw() {
+      const alpha = this.baseAlpha + Math.sin(this.pulse) * 0.15;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, ${Math.max(0.1, alpha)})`;
+      ctx.fill();
+
+      // Outer soft glow for larger nodes
+      if (this.radius > 2.0) {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius * 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, ${alpha * 0.25})`;
+        ctx.fill();
+      }
+    }
+  }
+
+  // Optical Coherence Scanner Wave Pulse
+  class ScanWave {
+    constructor() {
+      this.radius = 0;
+      this.maxRadius = 380;
+      this.speed = 1.6;
+      this.alpha = 0.55;
+      this.active = true;
+      this.originX = width * 0.75;
+      this.originY = height * 0.45;
+    }
+
+    update() {
+      this.radius += this.speed;
+      this.alpha = Math.max(0, 0.55 * (1 - this.radius / this.maxRadius));
+      if (this.radius >= this.maxRadius) {
+        this.radius = 0;
+        this.alpha = 0.55;
+        this.originX = width * (0.65 + Math.random() * 0.2);
+        this.originY = height * (0.35 + Math.random() * 0.3);
+      }
+    }
+
+    draw() {
+      if (this.alpha <= 0.01) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(this.originX, this.originY, this.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(56, 189, 248, ${this.alpha * 0.6})`;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 6]);
+      ctx.stroke();
+
+      // Inner subtle glow wave
+      ctx.beginPath();
+      ctx.arc(this.originX, this.originY, Math.max(0, this.radius - 8), 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(45, 212, 191, ${this.alpha * 0.35})`;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([]);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  let nodes = [];
+  let scanWave = null;
+  const nodeCount = 42;
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = hero.clientWidth;
+    height = hero.clientHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.scale(dpr, dpr);
+
+    if (nodes.length === 0) {
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push(new Node());
+      }
+      scanWave = new ScanWave();
+    }
+  }
+
+  function animate() {
+    if (!isVisible) return;
+
+    ctx.clearRect(0, 0, width, height);
+
+    // 1. Draw Optical Scan Wave
+    if (scanWave) {
+      scanWave.update();
+      scanWave.draw();
+    }
+
+    // 2. Draw Synaptic Connecting Lines
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 115) {
+          const alpha = (1 - dist / 115) * 0.28;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+      }
+
+      // Mouse interactive beam to closest nodes
+      if (mouse.active) {
+        const mdx = nodes[i].x - mouse.x;
+        const mdy = nodes[i].y - mouse.y;
+        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mdist < 130) {
+          const mAlpha = (1 - mdist / 130) * 0.45;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(52, 211, 153, ${mAlpha})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 3. Update & Draw Nodes
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].update();
+      nodes[i].draw();
+    }
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  // Handle visibility to save battery/CPU when user scrolls down
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      isVisible = entry.isIntersecting;
+      if (isVisible && !animationId) {
+        animate();
+      } else if (!isVisible && animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    });
+  }, { threshold: 0.1 });
+
+  observer.observe(hero);
+
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+  });
+
+  // Init
+  resizeCanvas();
+  animate();
+})();
+</script>
 {% endblock %}
