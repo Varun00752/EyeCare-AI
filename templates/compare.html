@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ (selected_procedure_obj.name + ' Price Comparison') if selected_procedure_obj else 'Eye Procedure Price Comparison' }} — EyeCare AI{% endblock %}
-{% block meta_description %}Compare sample eye procedure price ranges in INR across listed hospitals by city on EyeCare AI.{% endblock %}
+{% block meta_description %}Compare estimated eye procedure prices in INR across verified Indian eye hospitals—including Cataract surgery, LASIK, Retinal Laser, and Anti-VEGF injections on EyeCare AI.{% endblock %}
 {% block og_title %}Eye Procedure Price Comparison — EyeCare AI{% endblock %}
 {% block schema %}
 <script type="application/ld+json">
@@ -34,7 +34,7 @@
         <span class="badge bg-light text-muted border">Sample prices for demo</span>
       </div>
       <h1 class="h2 fw-bold mb-1"><i class="bi bi-tags text-teal me-2"></i>Procedure Price Comparison</h1>
-      <p class="text-muted small mb-0">Compare sample procedure price ranges across hospital listings by city.</p>
+      <p class="text-muted small mb-0">Compare estimated procedure costs across verified eye hospitals to make informed clinical and financial decisions.</p>
     </div>
     {% if selected_procedure_obj %}
       <div class="mt-2 mt-md-0">
@@ -107,7 +107,7 @@
             </div>
             <div class="stat-card-value text-success">₹{{ "{:,}".format(lowest_price) }}</div>
             <div class="text-muted small mt-1 text-truncate">
-              Lowest listed starting price: <strong>{{ results[0].hospital.name }}</strong>
+              Best starting rate: <strong>{{ results[0].hospital.name }}</strong>
             </div>
           </div>
         </div>
@@ -234,9 +234,7 @@
                     </td>
                     <td>
                       <div class="fw-bold text-dark">{{ hp.hospital.name }}</div>
-                      <div class="text-muted small">
-                        {% if hp.hospital.phone %}<i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ hp.hospital.phone }}{% else %}Hospital listing{% endif %}
-                      </div>
+                      <div class="text-muted small"><i class="bi bi-telephone me-1"></i>{{ hp.hospital.phone or 'Verified Partner' }}</div>
                     </td>
                     <td>
                       <span class="badge bg-light text-dark border"><i class="bi bi-geo-alt me-1 text-teal"></i>{{ hp.hospital.city }}</span>
@@ -276,7 +274,7 @@
         <i class="bi bi-building-slash fs-1 text-muted mb-3"></i>
         <h4 class="fw-bold">No Matching Hospitals Found</h4>
         <p class="text-muted col-md-6 mx-auto">
-          No hospital listings offering <strong>{{ selected_procedure_obj.name }}</strong> match the chosen city filter ({{ selected_city }}).
+          No verified eye hospitals offering <strong>{{ selected_procedure_obj.name }}</strong> match the chosen city filter ({{ selected_city }}).
           Try selecting "All Available Cities" to view options nationwide.
         </p>
         <div>
@@ -294,7 +292,7 @@
       </div>
       <h4 class="fw-bold mb-2">Select a Procedure to Compare</h4>
       <p class="text-muted col-md-6 mx-auto mb-4">
-        Choose a procedure to compare sample INR price ranges across hospital listings.
+        Choose an ophthalmic procedure above (such as Cataract Surgery, Retinal Laser, Anti-VEGF Injection, or LASIK) to view transparent price benchmarks and compare rates side by side across verified eye hospitals.
       </p>
       <div class="d-flex flex-wrap gap-2 justify-content-center">
         {% for p in procedures[:4] %}

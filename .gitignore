@@ -1,40 +1,32 @@
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
 
-# Virtual environments
-.venv
-env/
+# Exclude all PDFs (as requested)
+*.pdf
+
+# Virtual environment
+.venv/
 venv/
+env/
 ENV/
 
-# Secrets and local configuration
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-*.pfx
-secrets/
-.secrets/
-
-# Local databases and generated patient data
+# SQLite database file (users can generate fresh with python seed.py)
 *.db
-*.sqlite
 *.sqlite3
-instance/
-static/uploads/
-static/heatmaps/
-static/reports/
-*.log
 
-# Local-only assets
-.impeccable/
-unslop-story/
-unslop-story.mp4
+# Uploaded and generated runtime media (preserve folders via .gitkeep)
+static/uploads/*
+!static/uploads/.gitkeep
+static/heatmaps/*
+!static/heatmaps/.gitkeep
+static/reports/*
+!static/reports/.gitkeep
 
-ml/dr_model.keras
-*.pptx
-*.pdf
+# IDE and system metadata
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

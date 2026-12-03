@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Eye Hospital Directory — EyeCare AI{% endblock %}
-{% block meta_description %}Browse public eye hospital listings by city and procedure. Review sample price ranges and appointment options on EyeCare AI.{% endblock %}
-{% block og_title %}Eye Hospital Directory — EyeCare AI{% endblock %}
+{% block title %}Verified Eye Hospitals Directory — EyeCare AI{% endblock %}
+{% block meta_description %}Browse verified eye hospitals and ophthalmology centers by city and eye procedure across India. View treatments and transparent sample prices on EyeCare AI.{% endblock %}
+{% block og_title %}Verified Eye Hospitals Directory — EyeCare AI{% endblock %}
 {% block schema %}
 <script type="application/ld+json">
 {
@@ -24,8 +24,8 @@
   </nav>
   <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
     <div>
-      <h1 class="h2 fw-bold mb-1"><i class="bi bi-hospital text-teal me-2"></i>Eye hospitals</h1>
-      <p class="text-muted small mb-0">Browse public hospital listings by city and procedure.</p>
+      <h1 class="h2 fw-bold mb-1"><i class="bi bi-hospital text-teal me-2"></i>Verified Eye Hospitals</h1>
+      <p class="text-muted small mb-0">Browse admin-verified ophthalmology centers and eye specialty clinics</p>
     </div>
   </div>
 
@@ -63,7 +63,7 @@
 
   <!-- Results Count -->
   <div class="d-flex justify-content-between align-items-center mb-3 text-muted small">
-    <div>Showing <strong>{{ hospitals|length }}</strong> hospital listing(s)</div>
+    <div>Showing <strong>{{ hospitals|length }}</strong> verified hospital(s)</div>
     <div class="badge bg-light text-secondary border">Sample prices for demo</div>
   </div>
 
@@ -75,7 +75,7 @@
           <div class="card h-100 shadow-sm border-0 bg-white d-flex flex-column">
             <div class="card-body">
               <div class="d-flex justify-content-between align-items-start mb-2">
-                <span class="badge badge-teal"><i class="bi bi-check-circle me-1"></i>Approved listing</span>
+                <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-patch-check-fill me-1"></i>Verified</span>
                 <span class="badge bg-light text-dark border"><i class="bi bi-geo-alt me-1"></i>{{ h.city }}</span>
               </div>
               <h5 class="card-title fw-bold text-dark mt-2 mb-1">{{ h.name }}</h5>
@@ -125,7 +125,7 @@
     <div class="card p-5 text-center bg-white border-0 shadow-sm">
       <i class="bi bi-search fs-1 text-muted mb-3"></i>
       <h4 class="fw-bold">No hospitals found</h4>
-      <p class="text-muted">No hospital listings match these filters. Try another city or procedure.</p>
+      <p class="text-muted">No verified hospitals match the selected filter criteria. Try choosing another city or procedure.</p>
       <div class="mt-2">
         <a href="{{ url_for('main.hospitals') }}" class="btn btn-sm btn-outline-primary">Clear Filters</a>
       </div>

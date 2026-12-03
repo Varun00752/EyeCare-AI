@@ -7,11 +7,13 @@
   {% set badge_label = 'Partner Hospital Portal' %}
   {% set hero_title = 'Manage Your Eye Center & Patient Care' %}
   {% set hero_desc = 'Update transparent treatment pricing, review incoming retinal screening referrals, and manage clinical appointments in one place.' %}
+  {% set demo_email = 'hospital1@eyecare.com' %}
+  {% set demo_pass = 'Hospital@123' %}
   {% set form_action = url_for('auth.login_hospital', next=request.args.get('next', '')) %}
   {% set features = [
     ('bi-tags', 'Transparent Pricing', 'Publish real procedure ranges across cataract, laser & anti-VEGF.'),
     ('bi-calendar2-check', 'Appointment Queue', 'Confirm, complete, or reschedule incoming patient bookings.'),
-    ('bi-patch-check', 'Hospital directory', 'Display your clinic in the public city-wide EyeCare directory.')
+    ('bi-patch-check', 'Verified Network', 'Display your clinic in the public city-wide EyeCare directory.')
   ] %}
 {% elif portal_role == 'admin' %}
   {% set page_title = 'Admin Console Sign In' %}
@@ -20,6 +22,8 @@
   {% set badge_label = 'System Admin Console' %}
   {% set hero_title = 'Platform Governance & Clinical Oversight' %}
   {% set hero_desc = 'Verify newly registered eye hospitals, curate the master ophthalmology procedure catalog, and monitor network health.' %}
+  {% set demo_email = 'admin@eyecare.com' %}
+  {% set demo_pass = 'Admin@123' %}
   {% set form_action = url_for('auth.login_admin', next=request.args.get('next', '')) %}
   {% set features = [
     ('bi-building-check', 'Hospital Approvals', 'Review credentials and approve or reject clinic listings.'),
@@ -33,11 +37,13 @@
   {% set badge_label = 'Patient Care Portal' %}
   {% set hero_title = 'Your Vision Health, Clear & Tracked' %}
   {% set hero_desc = 'Access your diabetic retinopathy screening history, download Grad-CAM PDF reports, compare clinic prices, and book specialists.' %}
+  {% set demo_email = 'patient@eyecare.com' %}
+  {% set demo_pass = 'Patient@123' %}
   {% set form_action = url_for('auth.login_patient', next=request.args.get('next', '')) %}
   {% set features = [
     ('bi-eye', 'Retinal Screening', 'Upload fundus images for 5-grade severity classification & heatmaps.'),
     ('bi-file-earmark-medical', 'Clinical PDF Reports', 'Download structured screening summaries to share with doctors.'),
-    ('bi-geo-alt', 'Compare & Book', 'Find listed eye hospitals by city and procedure cost.')
+    ('bi-geo-alt', 'Compare & Book', 'Find verified eye hospitals by city and procedure cost.')
   ] %}
 {% endif %}
 
@@ -209,7 +215,7 @@
                 <label for="email" class="form-label fw-semibold small text-uppercase text-muted">Email Address</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light"><i class="bi bi-envelope text-muted"></i></span>
-                  <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required autofocus>
+                  <input type="email" class="form-control" id="email" name="email" placeholder="{{ demo_email }}" required autofocus>
                 </div>
               </div>
 
@@ -228,6 +234,20 @@
                 Sign In to {{ portal_role|title }} Portal <i class="bi bi-arrow-right ms-1"></i>
               </button>
             </form>
+
+            <!-- 1-Click Demo Credentials Box -->
+            <div class="p-3 rounded-3 bg-light border mb-4">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="small fw-bold text-dark"><i class="bi bi-key me-1 portal-accent"></i> Demo Account</span>
+                <button type="button" class="btn btn-sm btn-outline-dark py-1 px-3" style="font-size: 0.78rem;" onclick="fillDemoCredentials()">
+                  <i class="bi bi-magic me-1"></i> Auto-Fill
+                </button>
+              </div>
+              <div class="small text-muted font-monospace" style="font-size: 0.78rem;">
+                <div>Email: <span class="text-dark fw-semibold">{{ demo_email }}</span></div>
+                <div>Pass: <span class="text-dark fw-semibold">{{ demo_pass }}</span></div>
+              </div>
+            </div>
 
             {% if portal_role == 'patient' %}
               <div class="text-center small text-muted mb-3">
@@ -262,6 +282,11 @@
 </div>
 
 <script>
+  function fillDemoCredentials() {
+    document.getElementById('email').value = "{{ demo_email }}";
+    document.getElementById('password').value = "{{ demo_pass }}";
+  }
+
   document.getElementById('togglePasswordBtn').addEventListener('click', function () {
     const pwdInput = document.getElementById('password');
     const icon = document.getElementById('togglePasswordIcon');
